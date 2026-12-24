@@ -1,3 +1,5 @@
+version: 2
+
 project_name: kubedump
 
 before:
@@ -12,11 +14,11 @@ builds:
       - darwin
       - windows
 archives:
-  - format: binary
+  - formats: [binary]
 checksum:
   name_template: "checksums.txt"
 snapshot:
-  name_template: "{{ .Tag }}-next-{{.Commit}}"
+  version_template: "{{ .Tag }}-next-{{.Commit}}"
 brews:
   - name: kubedump
     skip_upload: auto
